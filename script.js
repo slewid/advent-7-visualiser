@@ -7,7 +7,6 @@ let audioCtx; // lets us interact with the browser's audio
 let analyser; // the audio analyser!
 let source;
 let frequencyData; // frequency data
-let waveformData;
 let animationId;
 
 function initialiseAudio() {
@@ -19,7 +18,6 @@ function initialiseAudio() {
         analyser.smoothingTimeConstant = 0.75;
 
         frequencyData = new Uint8Array(analyser.frequencyBinCount);
-        waveformData = new Uint8Array(analyser.fftSize);
         source = audioCtx.createMediaElementSource(audio);
 
         source.connect(analyser); // connect analyser to the audio 
