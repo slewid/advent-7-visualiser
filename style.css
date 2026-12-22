@@ -1,0 +1,79 @@
+body {
+    background-color: #1f1617;
+}
+
+.box {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(48, 26, 29, 0.65);
+    backdrop-filter: blur(6px);
+    border: 1px solid #5e232d;
+    border-radius: 20px;
+    padding: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    transition: opacity 1.4s ease-in-out, backdrop-filter 1.4s ease-in-out;
+}
+
+.box:active {
+    cursor: grabbing;
+}
+
+.box.faded {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+}
+
+.box:hover,
+.box:not(.faded) {
+    transition: opacity 0.15s ease-out, backdrop-filter 0.15s ease-out;
+}
+
+.box:hover {
+    opacity: 1 !important;
+    backdrop-filter: blur(6px) !important;
+}
+
+input[type="file"] {
+    font-size: 13px;
+    color: #b89fa3;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #3a2629;
+    color: #f2e4e6;
+    border: 1px solid #5c4146;
+    border-radius: 10px;
+    padding: 6px 12px;
+    margin-right: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #4d3337;
+}
+
+audio {
+    height: 36px;
+    border-radius: 10px;
+    color-scheme: dark;
+}
+
+canvas {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
